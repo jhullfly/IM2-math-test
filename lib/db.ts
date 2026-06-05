@@ -37,6 +37,7 @@ export async function ensureSchema() {
     CREATE TABLE IF NOT EXISTS test_results (
       id          BIGSERIAL PRIMARY KEY,
       name        TEXT        NOT NULL,
+      test_name   TEXT        NOT NULL DEFAULT 'Full Practice Exam',
       score       INTEGER     NOT NULL,
       total       INTEGER     NOT NULL,
       percent     INTEGER     NOT NULL,
@@ -45,12 +46,16 @@ export async function ensureSchema() {
       created_at  TIMESTAMPTZ NOT NULL DEFAULT now()
     )
   `;
+  // Idempotent: ensures the column exists even on a table created by an
+  // earlier version of this app.
+  await sql`ALTER TABLE test_results ADD COLUMN IF NOT EXISTS test_name TEXT NOT NULL DEFAULT 'Full Practice Exam'`;
   initialized = true;
 }
 
 export interface SavedResultRow {
   id: number;
   name: string;
+  test_name: string;
   score: number;
   total: number;
   percent: number;

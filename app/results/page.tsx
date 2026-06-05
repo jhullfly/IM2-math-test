@@ -5,6 +5,7 @@ import { useEffect, useState } from "react";
 interface Row {
   id: number;
   name: string;
+  test_name: string;
   score: number;
   total: number;
   percent: number;
@@ -62,6 +63,7 @@ export default function ResultsPage() {
             <thead className="bg-slate-50 text-left text-slate-500">
               <tr>
                 <th className="px-4 py-3 font-medium">Name</th>
+                <th className="px-4 py-3 font-medium">Test</th>
                 <th className="px-4 py-3 font-medium">Score</th>
                 <th className="px-4 py-3 font-medium">%</th>
                 <th className="px-4 py-3 font-medium">Time</th>
@@ -72,6 +74,7 @@ export default function ResultsPage() {
               {rows.map((r) => (
                 <tr key={r.id} className="text-slate-700">
                   <td className="px-4 py-3 font-medium text-slate-900">{r.name}</td>
+                  <td className="px-4 py-3 text-slate-500">{r.test_name}</td>
                   <td className="px-4 py-3">
                     {r.score}/{r.total}
                   </td>

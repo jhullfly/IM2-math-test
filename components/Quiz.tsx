@@ -1,11 +1,20 @@
 "use client";
 
+import Link from "next/link";
 import { useMemo, useRef, useState } from "react";
-import { QUESTIONS, TOTAL_QUESTIONS, isCorrect, type Question } from "@/lib/questions";
+import { isCorrect, type Question } from "@/lib/questions";
 import MathText from "@/components/MathText";
 
 type Phase = "start" | "test" | "done";
 type Answers = Record<string, string>;
+
+interface QuizProps {
+  questions: Question[];
+  /** Saved with the result so the dashboard shows which test was taken. */
+  testName: string;
+  title: string;
+  subtitle: string;
+}
 
 interface GradedResult {
   score: number;
@@ -15,7 +24,8 @@ interface GradedResult {
   byUnit: Record<string, { correct: number; total: number }>;
 }
 
-export default function Quiz() {
+export default function Quiz({ questions, testName, title, subtitle }: QuizProps) {
+  const total = questions.length;
   const [phase, setPhase] = useState<Phase>("start");
   const [name, setName] = useState("");
   const [answers, setAnswers] = useState<Answers>({});
@@ -27,7 +37,7 @@ export default function Quiz() {
   const units = useMemo(() => {
     const order: string[] = [];
     const map: Record<string, Question[]> = {};
-    for (const q of QUESTIONS) {
+    for (const q of questions) {
       if (!map[q.unit]) {
         map[q.unit] = [];
         order.push(q.unit);
@@ -35,7 +45,7 @@ export default function Quiz() {
       map[q.unit].push(q);
     }
     return order.map((u) => ({ unit: u, questions: map[u] }));
-  }, []);
+  }, [questions]);
 
   const answeredCount = Object.values(answers).filter((v) => v !== "" && v != null).length;
 
@@ -50,21 +60,21 @@ export default function Quiz() {
   }
 
   async function submit() {
-    const byQuestion = QUESTIONS.map((q) => ({
+    const byQuestion = questions.map((q) => ({
       id: q.id,
       correct: isCorrect(q, answers[q.id]),
     }));
     const score = byQuestion.filter((r) => r.correct).length;
-    const percent = Math.round((score / TOTAL_QUESTIONS) * 100);
+    const percent = Math.round((score / total) * 100);
 
     const byUnit: GradedResult["byUnit"] = {};
-    for (const q of QUESTIONS) {
+    for (const q of questions) {
       byUnit[q.unit] ??= { correct: 0, total: 0 };
       byUnit[q.unit].total += 1;
       if (isCorrect(q, answers[q.id])) byUnit[q.unit].correct += 1;
     }
 
-    const graded: GradedResult = { score, total: TOTAL_QUESTIONS, percent, byQuestion, byUnit };
+    const graded: GradedResult = { score, total, percent, byQuestion, byUnit };
     setResult(graded);
     setPhase("done");
     window.scrollTo({ top: 0, behavior: "smooth" });
@@ -79,11 +89,12 @@ export default function Quiz() {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({
           name: name.trim(),
+          testName,
           score,
-          total: TOTAL_QUESTIONS,
+          total,
           percent,
           durationSeconds,
-          answers: QUESTIONS.map((q) => ({
+          answers: questions.map((q) => ({
             id: q.id,
             unit: q.unit,
             response: answers[q.id] ?? "",
@@ -108,16 +119,20 @@ export default function Quiz() {
   if (phase === "start") {
     return (
       <Shell>
+        <Link href="/" className="mb-4 inline-block text-sm font-medium text-brand-600 hover:underline">
+          ← All tests
+        </Link>
         <div className="rounded-2xl bg-white p-8 shadow-xl ring-1 ring-slate-100">
-          <h1 className="text-3xl font-bold text-slate-900">IM2A Math Test</h1>
-          <p className="mt-2 text-slate-600">
-            California Integrated Math 2 &mdash; Semester A practice exam.
-          </p>
+          <h1 className="text-3xl font-bold text-slate-900">{title}</h1>
+          <p className="mt-2 text-slate-600">{subtitle}</p>
           <ul className="mt-5 space-y-1.5 text-sm text-slate-600">
-            <li>• {TOTAL_QUESTIONS} questions across {units.length} units</li>
+            <li>
+              • {total} question{total === 1 ? "" : "s"}
+              {units.length > 1 ? ` across ${units.length} units` : ""}
+            </li>
             <li>• Multiple choice and short numeric answers</li>
             <li>• Auto-graded with explanations at the end</li>
-            <li>• No time limit &mdash; take your time and show your best work</li>
+            <li>• No time limit — take your time and show your best work</li>
           </ul>
 
           <label className="mt-7 block text-sm font-medium text-slate-700">Your name</label>
@@ -134,7 +149,7 @@ export default function Quiz() {
             disabled={name.trim().length === 0}
             className="mt-5 w-full rounded-lg bg-brand-600 px-4 py-3 font-semibold text-white transition hover:bg-brand-700 disabled:cursor-not-allowed disabled:opacity-40"
           >
-            Start the test
+            Start
           </button>
         </div>
       </Shell>
@@ -147,6 +162,7 @@ export default function Quiz() {
       <Shell>
         <ResultsView
           name={name}
+          testName={testName}
           result={result}
           answers={answers}
           units={units}
@@ -163,24 +179,28 @@ export default function Quiz() {
     <Shell>
       <div className="sticky top-0 z-10 -mx-4 mb-6 border-b border-slate-200 bg-white/85 px-4 py-3 backdrop-blur">
         <div className="flex items-center justify-between text-sm">
-          <span className="font-semibold text-slate-800">{name}</span>
+          <span className="font-semibold text-slate-800">
+            {name} · <span className="font-normal text-slate-500">{testName}</span>
+          </span>
           <span className="text-slate-500">
-            {answeredCount} / {TOTAL_QUESTIONS} answered
+            {answeredCount} / {total} answered
           </span>
         </div>
         <div className="mt-2 h-2 w-full overflow-hidden rounded-full bg-slate-200">
           <div
             className="h-full rounded-full bg-brand-500 transition-all"
-            style={{ width: `${(answeredCount / TOTAL_QUESTIONS) * 100}%` }}
+            style={{ width: `${(answeredCount / total) * 100}%` }}
           />
         </div>
       </div>
 
-      {units.map(({ unit, questions }) => (
+      {units.map(({ unit, questions: unitQuestions }) => (
         <section key={unit} className="mb-8">
-          <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-brand-600">{unit}</h2>
+          {units.length > 1 && (
+            <h2 className="mb-3 text-xs font-bold uppercase tracking-wider text-brand-600">{unit}</h2>
+          )}
           <div className="space-y-4">
-            {questions.map((q) => {
+            {unitQuestions.map((q) => {
               counter += 1;
               return (
                 <QuestionCard
@@ -197,9 +217,9 @@ export default function Quiz() {
       ))}
 
       <div className="sticky bottom-0 -mx-4 border-t border-slate-200 bg-white/90 px-4 py-4 backdrop-blur">
-        {answeredCount < TOTAL_QUESTIONS && (
+        {answeredCount < total && (
           <p className="mb-2 text-center text-sm text-amber-600">
-            {TOTAL_QUESTIONS - answeredCount} question(s) still blank — you can still submit.
+            {total - answeredCount} question(s) still blank — you can still submit.
           </p>
         )}
         <button
@@ -282,6 +302,7 @@ function QuestionCard({
 
 function ResultsView({
   name,
+  testName,
   result,
   answers,
   units,
@@ -289,6 +310,7 @@ function ResultsView({
   saveMsg,
 }: {
   name: string;
+  testName: string;
   result: GradedResult;
   answers: Answers;
   units: { unit: string; questions: Question[] }[];
@@ -306,52 +328,54 @@ function ResultsView({
     <div>
       <div className="rounded-2xl bg-white p-8 text-center shadow-xl ring-1 ring-slate-100">
         <p className="text-sm font-medium uppercase tracking-wider text-slate-500">
-          {name}&rsquo;s Results
+          {name}&rsquo;s Results · {testName}
         </p>
         <p className="mt-3 text-6xl font-extrabold text-brand-600">{result.percent}%</p>
         <p className="mt-1 text-lg text-slate-700">
           {result.score} of {result.total} correct
         </p>
-        <p className="mt-3 text-sm text-slate-400">
-          {saving ? "Saving results…" : saveMsg}
-        </p>
+        <p className="mt-3 text-sm text-slate-400">{saving ? "Saving results…" : saveMsg}</p>
       </div>
 
-      <div className="mt-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
-        <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-slate-600">
-          Score by unit
-        </h3>
-        <div className="space-y-2.5">
-          {Object.entries(result.byUnit).map(([unit, s]) => {
-            const pct = Math.round((s.correct / s.total) * 100);
-            return (
-              <div key={unit}>
-                <div className="flex justify-between text-sm">
-                  <span className="text-slate-700">{unit}</span>
-                  <span className="font-medium text-slate-600">
-                    {s.correct}/{s.total}
-                  </span>
+      {units.length > 1 && (
+        <div className="mt-6 rounded-2xl bg-white p-6 shadow-sm ring-1 ring-slate-100">
+          <h3 className="mb-3 text-sm font-bold uppercase tracking-wider text-slate-600">
+            Score by unit
+          </h3>
+          <div className="space-y-2.5">
+            {Object.entries(result.byUnit).map(([unit, s]) => {
+              const pct = Math.round((s.correct / s.total) * 100);
+              return (
+                <div key={unit}>
+                  <div className="flex justify-between text-sm">
+                    <span className="text-slate-700">{unit}</span>
+                    <span className="font-medium text-slate-600">
+                      {s.correct}/{s.total}
+                    </span>
+                  </div>
+                  <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-100">
+                    <div
+                      className={`h-full rounded-full ${
+                        pct >= 70 ? "bg-emerald-500" : pct >= 40 ? "bg-amber-500" : "bg-rose-500"
+                      }`}
+                      style={{ width: `${pct}%` }}
+                    />
+                  </div>
                 </div>
-                <div className="mt-1 h-2 w-full overflow-hidden rounded-full bg-slate-100">
-                  <div
-                    className={`h-full rounded-full ${
-                      pct >= 70 ? "bg-emerald-500" : pct >= 40 ? "bg-amber-500" : "bg-rose-500"
-                    }`}
-                    style={{ width: `${pct}%` }}
-                  />
-                </div>
-              </div>
-            );
-          })}
+              );
+            })}
+          </div>
         </div>
-      </div>
+      )}
 
       <h3 className="mb-3 mt-8 text-sm font-bold uppercase tracking-wider text-slate-600">
         Review every question
       </h3>
       {units.map(({ unit, questions }) => (
         <section key={unit} className="mb-6">
-          <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-brand-600">{unit}</h4>
+          {units.length > 1 && (
+            <h4 className="mb-2 text-xs font-bold uppercase tracking-wider text-brand-600">{unit}</h4>
+          )}
           <div className="space-y-3">
             {questions.map((q) => {
               counter += 1;
@@ -407,12 +431,20 @@ function ResultsView({
         </section>
       ))}
 
-      <button
-        onClick={() => window.location.reload()}
-        className="mb-10 mt-2 w-full rounded-lg border border-brand-600 px-4 py-3 font-semibold text-brand-700 transition hover:bg-brand-50"
-      >
-        Take the test again
-      </button>
+      <div className="mb-10 mt-2 flex gap-3">
+        <button
+          onClick={() => window.location.reload()}
+          className="flex-1 rounded-lg border border-brand-600 px-4 py-3 font-semibold text-brand-700 transition hover:bg-brand-50"
+        >
+          Retake this test
+        </button>
+        <Link
+          href="/"
+          className="flex-1 rounded-lg bg-brand-600 px-4 py-3 text-center font-semibold text-white transition hover:bg-brand-700"
+        >
+          All tests
+        </Link>
+      </div>
     </div>
   );
 }
@@ -423,7 +455,5 @@ function correctAnswerText(q: Question): string {
 }
 
 function Shell({ children }: { children: React.ReactNode }) {
-  return (
-    <main className="mx-auto min-h-screen w-full max-w-2xl px-4 py-8">{children}</main>
-  );
+  return <main className="mx-auto min-h-screen w-full max-w-2xl px-4 py-8">{children}</main>;
 }

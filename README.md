@@ -1,9 +1,10 @@
 # IM2A Math Test
 
 A self-grading practice exam for **California Integrated Math 2, Semester A (IM2A)**, built
-with Next.js. A student enters their name, answers ~36 questions (multiple choice + short
-numeric answers), gets an instant score with per-unit breakdown and full explanations, and
-the attempt is saved to a database for review.
+with Next.js. A student enters their name and can take either the **full practice exam** (~68
+questions) or a focused **single-section practice test** (~10 questions per unit). Each test is
+multiple choice + short numeric answers, auto-graded with an instant score, per-unit breakdown,
+and full explanations. Every attempt is saved to a database for review.
 
 ## Units covered
 
@@ -70,10 +71,15 @@ By default anyone with the link can view `/results`. To require a passcode:
 
 ## Routes
 
-- `/` — the test (enter name → take it → see graded results)
+- `/` — home: choose the full exam or a single-section practice test
+- `/test` — the full practice exam (all units)
+- `/practice/[section]` — a practice test for one section (e.g. `/practice/probability`)
 - `/results` — table of all recorded attempts (parent view)
 - `/api/submit` — POST endpoint that saves an attempt
 - `/api/results` — GET endpoint that lists attempts
+
+Each attempt is saved with the name of the test taken (full exam or a specific section), so the
+results dashboard shows exactly what was practiced.
 
 ## Editing questions
 

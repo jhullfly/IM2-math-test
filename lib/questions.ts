@@ -437,9 +437,407 @@ export const QUESTIONS: Question[] = [
     explanation:
       "A residual measures prediction error: residual = observed (actual) value − value predicted by the line.",
   },
+
+  // ===========================================================================
+  // ADDITIONAL PRACTICE QUESTIONS — these flesh out each per-section practice
+  // test so every unit has ~10 questions to drill.
+  // ===========================================================================
+
+  // --- Unit 1 — Transformations & Triangle Congruence ---
+  {
+    id: "q37",
+    unit: "Transformations & Congruence",
+    type: "mc",
+    prompt: "Point $(4,1)$ is rotated $90^\\circ$ counterclockwise about the origin. What is the image?",
+    choices: ["$(-1, 4)$", "$(1, -4)$", "$(-4, -1)$", "$(4, -1)$"],
+    answer: 0,
+    explanation:
+      "A $90^\\circ$ counterclockwise rotation about the origin uses $(x,y)\\to(-y,x)$, so $(4,1)\\to(-1,4)$.",
+  },
+  {
+    id: "q38",
+    unit: "Transformations & Congruence",
+    type: "numeric",
+    prompt: "A translation maps $(2,-3)$ to $(7,1)$. By how many units does it shift in the $x$-direction?",
+    answer: 5,
+    explanation: "The x-coordinate goes from $2$ to $7$, a shift of $7-2 = 5$.",
+  },
+  {
+    id: "q39",
+    unit: "Transformations & Congruence",
+    type: "mc",
+    prompt: "Which transformation reverses orientation (produces a mirror image)?",
+    choices: ["Reflection", "Translation", "Rotation", "None of these"],
+    answer: 0,
+    explanation:
+      "A reflection flips the figure, reversing its orientation. Translations and rotations preserve orientation.",
+  },
+  {
+    id: "q40",
+    unit: "Transformations & Congruence",
+    type: "mc",
+    prompt:
+      "In $\\triangle ABC$ and $\\triangle DEF$, $AB = DE$, $BC = EF$, and $\\angle B = \\angle E$. Which postulate proves them congruent?",
+    choices: ["SAS", "SSS", "AAA", "HL"],
+    answer: 0,
+    explanation: "$\\angle B$ is included between sides $AB$ and $BC$, so this is Side-Angle-Side (SAS).",
+  },
+
+  // --- Unit 2 — Similarity & Dilations ---
+  {
+    id: "q41",
+    unit: "Similarity & Dilations",
+    type: "numeric",
+    prompt:
+      "A triangle with sides $3$, $4$, and $5$ is dilated by a scale factor of $4$. Find the perimeter of the image.",
+    answer: 48,
+    explanation: "Original perimeter $= 3+4+5 = 12$; dilation multiplies lengths by $4$: $12 \\times 4 = 48$.",
+  },
+  {
+    id: "q42",
+    unit: "Similarity & Dilations",
+    type: "mc",
+    prompt: "If two similar figures have a scale factor of $k$, the ratio of their areas is:",
+    choices: ["$k^2$", "$k$", "$2k$", "$\\sqrt{k}$"],
+    answer: 0,
+    explanation: "Area scales by the square of the linear scale factor, so the area ratio is $k^2$.",
+  },
+  {
+    id: "q43",
+    unit: "Similarity & Dilations",
+    type: "numeric",
+    prompt:
+      "A $6$-ft-tall person casts a $4$-ft shadow. At the same time a nearby tree casts a $20$-ft shadow. How tall is the tree (in feet)?",
+    answer: 30,
+    explanation: "Similar triangles: $\\tfrac{6}{4} = \\tfrac{h}{20}$, so $h = 20 \\times 1.5 = 30$ ft.",
+  },
+  {
+    id: "q44",
+    unit: "Similarity & Dilations",
+    type: "numeric",
+    prompt: "$\\triangle ABC \\sim \\triangle DEF$ with $AB:DE = 2:3$. If $AB = 10$, find $DE$.",
+    answer: 15,
+    explanation: "$\\tfrac{10}{DE} = \\tfrac{2}{3}$, so $DE = 10 \\times \\tfrac{3}{2} = 15$.",
+  },
+  {
+    id: "q45",
+    unit: "Similarity & Dilations",
+    type: "mc",
+    prompt: "A dilation with a scale factor between $0$ and $1$ produces an image that is:",
+    choices: [
+      "Smaller than the original",
+      "Larger than the original",
+      "Congruent to the original",
+      "A reflection of the original",
+    ],
+    answer: 0,
+    explanation: "A positive scale factor less than $1$ shrinks the figure, so the image is smaller.",
+  },
+  {
+    id: "q46",
+    unit: "Similarity & Dilations",
+    type: "numeric",
+    prompt:
+      "On a map, $1$ inch represents $25$ miles. Two cities are $3.5$ inches apart on the map. How many miles apart are they?",
+    answer: 87.5,
+    tolerance: 0.01,
+    explanation: "$3.5 \\times 25 = 87.5$ miles.",
+  },
+
+  // --- Unit 3 — Right Triangle Trigonometry ---
+  {
+    id: "q47",
+    unit: "Right Triangle Trigonometry",
+    type: "numeric",
+    prompt:
+      "In a right triangle, the side adjacent to a $60^\\circ$ angle is $8$ and the hypotenuse is $16$. Find $\\cos(60^\\circ)$ as a decimal.",
+    answer: 0.5,
+    tolerance: 0.01,
+    explanation: "$\\cos(60^\\circ) = \\tfrac{\\text{adjacent}}{\\text{hypotenuse}} = \\tfrac{8}{16} = 0.5$.",
+  },
+  {
+    id: "q48",
+    unit: "Right Triangle Trigonometry",
+    type: "numeric",
+    prompt:
+      "In a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle the shorter leg is $5$. Find the longer leg (round to 2 decimal places).",
+    answer: 8.66,
+    tolerance: 0.05,
+    accept: ["5\\sqrt3", "5sqrt3", "5√3"],
+    explanation: "The longer leg is $\\sqrt{3}$ times the shorter leg: $5\\sqrt{3} \\approx 8.66$.",
+  },
+  {
+    id: "q49",
+    unit: "Right Triangle Trigonometry",
+    type: "mc",
+    prompt:
+      "From the top of a building the angle of depression to a car is $40^\\circ$. What is the angle of elevation from the car to the top of the building?",
+    choices: ["$40^\\circ$", "$50^\\circ$", "$140^\\circ$", "Cannot be determined"],
+    answer: 0,
+    explanation:
+      "The angle of depression and the angle of elevation are alternate interior angles, so they are equal: $40^\\circ$.",
+  },
+  {
+    id: "q50",
+    unit: "Right Triangle Trigonometry",
+    type: "numeric",
+    prompt:
+      "A ladder leans against a wall, reaching $12$ ft up the wall with its base $5$ ft from the wall. How long is the ladder (in feet)?",
+    answer: 13,
+    explanation: "$\\sqrt{12^2 + 5^2} = \\sqrt{144 + 25} = \\sqrt{169} = 13$.",
+  },
+
+  // --- Unit 4 — Quadratic Functions & Graphing ---
+  {
+    id: "q51",
+    unit: "Quadratic Functions",
+    type: "mc",
+    prompt: "The function $y = -(x+2)^2 + 9$ has a:",
+    choices: [
+      "Maximum value of $9$",
+      "Minimum value of $9$",
+      "Maximum value of $-2$",
+      "Minimum value of $-2$",
+    ],
+    answer: 0,
+    explanation:
+      "The negative leading coefficient opens the parabola downward, so the vertex $(-2, 9)$ is a maximum; the maximum value is $9$.",
+  },
+  {
+    id: "q52",
+    unit: "Quadratic Functions",
+    type: "numeric",
+    prompt: "For $y = 2(x-1)^2 - 3$, what is the $x$-coordinate of the vertex?",
+    answer: 1,
+    explanation: "In vertex form $y = a(x-h)^2 + k$, the vertex is at $x = h = 1$.",
+  },
+  {
+    id: "q53",
+    unit: "Quadratic Functions",
+    type: "numeric",
+    prompt:
+      "A ball's height is modeled by $h = -16t^2 + 64t$. At what time $t$ (in seconds) does it reach its maximum height?",
+    answer: 2,
+    explanation: "The vertex is at $t = \\tfrac{-b}{2a} = \\tfrac{-64}{2(-16)} = 2$ seconds.",
+  },
+  {
+    id: "q54",
+    unit: "Quadratic Functions",
+    type: "mc",
+    prompt: "Compared to $y = x^2$, the graph of $y = x^2 - 5$ is:",
+    choices: ["Shifted down 5", "Shifted up 5", "Shifted right 5", "Shifted left 5"],
+    answer: 0,
+    explanation: "Subtracting $5$ from the output moves every point down $5$ units.",
+  },
+
+  // --- Unit 5 — Solving Quadratics, Factoring & Polynomials ---
+  {
+    id: "q55",
+    unit: "Solving Quadratics & Factoring",
+    type: "numeric",
+    prompt: "Solve $x^2 + 6x + 9 = 0$.",
+    answer: -3,
+    explanation: "$x^2 + 6x + 9 = (x+3)^2 = 0$, so $x = -3$ (a double root).",
+  },
+  {
+    id: "q56",
+    unit: "Solving Quadratics & Factoring",
+    type: "numeric",
+    prompt: "Solve $x^2 - 4x + 3 = 0$. Enter the smaller solution.",
+    answer: 1,
+    explanation: "$(x-1)(x-3) = 0$ gives $x = 1$ or $x = 3$; the smaller is $1$.",
+  },
+  {
+    id: "q57",
+    unit: "Solving Quadratics & Factoring",
+    type: "mc",
+    prompt: "Factor completely: $2x^2 + 8x$.",
+    choices: ["$2x(x+4)$", "$x(2x+8)$", "$2(x^2+4x)$", "$(2x+4)(x+2)$"],
+    answer: 0,
+    explanation:
+      "The greatest common factor is $2x$: $2x^2 + 8x = 2x(x+4)$. The other options are not fully factored or are incorrect.",
+  },
+  {
+    id: "q58",
+    unit: "Solving Quadratics & Factoring",
+    type: "numeric",
+    prompt: "$x^2 + 7x + 10 = (x+2)(x+a)$. Find $a$.",
+    answer: 5,
+    explanation: "The factors of $10$ that add to $7$ are $2$ and $5$, so $a = 5$.",
+  },
+
+  // --- Unit 6 — Probability ---
+  {
+    id: "q59",
+    unit: "Probability",
+    type: "numeric",
+    prompt: "Two fair coins are flipped. What is the probability of getting two heads? (decimal or fraction)",
+    answer: 0.25,
+    tolerance: 0.01,
+    accept: ["1/4"],
+    explanation: "$P(HH) = \\tfrac{1}{2} \\times \\tfrac{1}{2} = \\tfrac{1}{4} = 0.25$.",
+  },
+  {
+    id: "q60",
+    unit: "Probability",
+    type: "numeric",
+    prompt: "A bag holds $3$ red and $5$ blue marbles. What is $P(\\text{red})$? (decimal or fraction)",
+    answer: 0.375,
+    tolerance: 0.01,
+    accept: ["3/8"],
+    explanation: "$\\tfrac{3}{3+5} = \\tfrac{3}{8} = 0.375$.",
+  },
+  {
+    id: "q61",
+    unit: "Probability",
+    type: "numeric",
+    prompt:
+      "Two cards are drawn from a $52$-card deck without replacement. What is $P(\\text{both aces})$? (round to 4 decimal places)",
+    answer: 0.0045,
+    tolerance: 0.0005,
+    accept: ["1/221"],
+    explanation: "$\\tfrac{4}{52} \\times \\tfrac{3}{51} = \\tfrac{12}{2652} = \\tfrac{1}{221} \\approx 0.0045$.",
+  },
+  {
+    id: "q62",
+    unit: "Probability",
+    type: "mc",
+    prompt:
+      "When rolling two dice, the events “the first die shows 3” and “the second die shows 5” are:",
+    choices: ["Independent", "Mutually exclusive", "Dependent", "Complementary"],
+    answer: 0,
+    explanation: "One die's outcome has no effect on the other, so the events are independent.",
+  },
+
+  // --- Unit 7 — Statistics & Modeling with Data ---
+  {
+    id: "q63",
+    unit: "Statistics & Modeling",
+    type: "numeric",
+    prompt: "Find the mean of the data set: $4, 8, 10, 6, 12$.",
+    answer: 8,
+    explanation: "$\\tfrac{4+8+10+6+12}{5} = \\tfrac{40}{5} = 8$.",
+  },
+  {
+    id: "q64",
+    unit: "Statistics & Modeling",
+    type: "numeric",
+    prompt: "Find the median of the data set: $3, 7, 9, 2, 5$.",
+    answer: 5,
+    explanation: "Sorted: $2, 3, 5, 7, 9$. The middle value is $5$.",
+  },
+  {
+    id: "q65",
+    unit: "Statistics & Modeling",
+    type: "mc",
+    prompt: "A correlation coefficient of $r = 0.95$ indicates:",
+    choices: [
+      "A strong positive linear relationship",
+      "A weak relationship",
+      "A strong negative relationship",
+      "No relationship",
+    ],
+    answer: 0,
+    explanation: "An $r$ close to $+1$ indicates a strong positive linear relationship.",
+  },
+  {
+    id: "q66",
+    unit: "Statistics & Modeling",
+    type: "numeric",
+    prompt: "Find the range of the data set: $15, 22, 8, 30, 19$.",
+    answer: 22,
+    explanation: "Range $=$ maximum $-$ minimum $= 30 - 8 = 22$.",
+  },
+  {
+    id: "q67",
+    unit: "Statistics & Modeling",
+    type: "mc",
+    prompt: "Which measure of center is most affected by an outlier?",
+    choices: ["Mean", "Median", "Mode", "Interquartile range"],
+    answer: 0,
+    explanation:
+      "The mean uses every value, so a single extreme value pulls it strongly; the median resists outliers.",
+  },
+  {
+    id: "q68",
+    unit: "Statistics & Modeling",
+    type: "mc",
+    prompt: "In a two-way frequency table, a relative frequency expresses a cell's count as:",
+    choices: [
+      "A fraction or percent of a total",
+      "A raw count",
+      "The mean of the row",
+      "The slope of a line",
+    ],
+    answer: 0,
+    explanation:
+      "Relative frequency is a cell count divided by a total (overall, row, or column), giving a fraction or percent.",
+  },
 ];
 
 export const TOTAL_QUESTIONS = QUESTIONS.length;
+
+export interface Section {
+  slug: string;
+  /** Must exactly match the `unit` field on the questions in this section. */
+  unit: string;
+  title: string;
+  blurb: string;
+}
+
+/** The per-section practice tests, in course order. */
+export const SECTIONS: Section[] = [
+  {
+    slug: "transformations-congruence",
+    unit: "Transformations & Congruence",
+    title: "Transformations & Congruence",
+    blurb: "Rigid motions, congruence criteria (SSS, SAS, ASA), and CPCTC.",
+  },
+  {
+    slug: "similarity-dilations",
+    unit: "Similarity & Dilations",
+    title: "Similarity & Dilations",
+    blurb: "Dilations, scale factor, AA similarity, and proportional reasoning.",
+  },
+  {
+    slug: "right-triangle-trigonometry",
+    unit: "Right Triangle Trigonometry",
+    title: "Right Triangle Trigonometry",
+    blurb: "SOH-CAH-TOA, the Pythagorean theorem, and special right triangles.",
+  },
+  {
+    slug: "quadratic-functions",
+    unit: "Quadratic Functions",
+    title: "Quadratic Functions & Graphing",
+    blurb: "Vertex form, axis of symmetry, intercepts, and transformations.",
+  },
+  {
+    slug: "solving-quadratics-factoring",
+    unit: "Solving Quadratics & Factoring",
+    title: "Solving Quadratics & Factoring",
+    blurb: "Factoring, square roots, the quadratic formula, and polynomials.",
+  },
+  {
+    slug: "probability",
+    unit: "Probability",
+    title: "Probability",
+    blurb: "Independent and conditional probability, complements, and two-way tables.",
+  },
+  {
+    slug: "statistics-modeling",
+    unit: "Statistics & Modeling",
+    title: "Statistics & Modeling",
+    blurb: "Center and spread, correlation, residuals, and two-way tables.",
+  },
+];
+
+export function getQuestionsByUnit(unit: string): Question[] {
+  return QUESTIONS.filter((q) => q.unit === unit);
+}
+
+export function getSectionBySlug(slug: string): Section | undefined {
+  return SECTIONS.find((s) => s.slug === slug);
+}
 
 /** Parse a user-entered numeric string, supporting simple fractions like "2/3". */
 export function parseNumericInput(raw: string): number | null {

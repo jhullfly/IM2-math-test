@@ -22,7 +22,7 @@ export async function GET(req: NextRequest) {
     await ensureSchema();
     const sql = getSql();
     const rows = (await sql`
-      SELECT id, name, score, total, percent, duration_seconds, created_at
+      SELECT id, name, test_name, score, total, percent, duration_seconds, created_at
       FROM test_results
       ORDER BY created_at DESC
       LIMIT 200

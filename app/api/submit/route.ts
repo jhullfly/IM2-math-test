@@ -6,6 +6,7 @@ export const dynamic = "force-dynamic";
 
 interface SubmitBody {
   name?: string;
+  testName?: string;
   score?: number;
   total?: number;
   percent?: number;
@@ -22,6 +23,7 @@ export async function POST(req: NextRequest) {
   }
 
   const name = (body.name ?? "").toString().trim().slice(0, 120);
+  const testName = ((body.testName ?? "").toString().trim() || "Full Practice Exam").slice(0, 160);
   const score = Number(body.score);
   const total = Number(body.total);
   const percent = Number(body.percent);
@@ -41,9 +43,10 @@ export async function POST(req: NextRequest) {
     await ensureSchema();
     const sql = getSql();
     const rows = await sql`
-      INSERT INTO test_results (name, score, total, percent, duration_seconds, answers)
+      INSERT INTO test_results (name, test_name, score, total, percent, duration_seconds, answers)
       VALUES (
         ${name},
+        ${testName},
         ${score},
         ${total},
         ${percent},
